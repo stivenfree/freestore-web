@@ -100,3 +100,28 @@ input.hidden-file:not([type=checkbox]){position:fixed;top:0;left:0;width:1px;hei
  .asset-viewer{max-width:none}
  .asset-full{max-height:60dvh}
 }
+
+
+/* Sakura cinematic hero: isolated to archive introduction only */
+.archive-intro.sakura-scene{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:380px;background:radial-gradient(ellipse at 78% 38%,#efbad0 0%,#b58ba8 28%,#676987 60%,#252339 100%);border:1px solid #a76f8a}
+.sakura-scene .sakura-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sakura-scene .sakura-moon{position:absolute;width:210px;height:210px;right:22%;top:12%;border-radius:50%;background:radial-gradient(circle,#fff5e5 0%,#f6d9d9 55%,#f1cad500 70%);opacity:.7;filter:blur(4px)}
+.sakura-scene .sakura-mountains{position:absolute;inset:38% 0 0;background:linear-gradient(145deg,#5b6687,#374763);clip-path:polygon(0 67%,18% 25%,29% 55%,45% 5%,60% 54%,73% 19%,100% 70%,100% 100%,0 100%);opacity:.65}
+.sakura-scene .sakura-tree{position:absolute;top:-35%;height:115%;width:48%;border-radius:48%;filter:blur(5px);opacity:.82;background:radial-gradient(circle at 50% 50%,#f3c1d2 0 9%,#d884ac 10% 19%,#a35e91 40%,transparent 68%);animation:sakura-breeze 12s ease-in-out infinite alternate}
+.sakura-scene .sakura-tree.left{left:-24%;transform-origin:top left}
+.sakura-scene .sakura-tree.right{right:-24%;transform-origin:top right;animation-delay:-5s}
+.sakura-scene .archive-art{position:absolute;inset:0 0 0 38%;height:100%;width:auto;z-index:2;pointer-events:none;overflow:hidden;display:flex;align-items:flex-end}
+.sakura-scene .archive-art:before{display:none}
+.sakura-scene .archive-person{height:105%;width:62%;bottom:-4%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 10px 15px #29182b9e);animation:sakura-breathe 6s ease-in-out infinite alternate}
+.sakura-scene .archive-person.male{left:0;transform:none}
+.sakura-scene .archive-person.female{right:0;animation-delay:-3s}
+.sakura-scene .archive-copy{z-index:4;position:relative;max-width:44%;padding:34px;background:linear-gradient(90deg,#241727b8,transparent)}
+.sakura-scene .archive-copy h3{color:#fff;text-shadow:0 2px 20px #291525}
+.sakura-scene .archive-copy p{color:#f5e4ed}
+.sakura-petals{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.sakura-petals i{position:absolute;left:var(--x);top:-12%;width:12px;height:8px;border-radius:75% 10% 75% 10%;background:linear-gradient(135deg,#ffe5f0,#ed8db6);box-shadow:0 0 4px #fff7;opacity:.85;animation:sakura-fall var(--speed) linear infinite;animation-delay:var(--delay)}
+@keyframes sakura-fall{0%{transform:translate3d(0,-10px,0) rotate(0deg);opacity:0}10%{opacity:.9}90%{opacity:.9}100%{transform:translate3d(75px,520px,0) rotate(420deg);opacity:0}}
+@keyframes sakura-breathe{from{translate:0 0}to{translate:0 -6px}}
+@keyframes sakura-breeze{from{translate:-5px 0}to{translate:5px 4px}}
+@media(max-width:600px){.archive-intro.sakura-scene{min-height:485px;display:flex;align-items:flex-end}.sakura-scene .archive-art{inset:0 0 120px;height:auto;width:100%;margin:0}.sakura-scene .archive-person{height:112%;width:62%}.sakura-scene .archive-copy{max-width:100%;width:100%;padding:20px;background:linear-gradient(0deg,#231727 5%,#231727e0 60%,transparent)}.sakura-scene .archive-copy h3{font-size:50px}.sakura-scene .sakura-moon{right:15%;top:9%}}
+@media(prefers-reduced-motion:reduce){.sakura-scene .archive-person,.sakura-scene .sakura-tree,.sakura-petals i{animation:none!important}.sakura-petals{display:none}}
