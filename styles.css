@@ -125,3 +125,20 @@ input.hidden-file:not([type=checkbox]){position:fixed;top:0;left:0;width:1px;hei
 @keyframes sakura-breeze{from{translate:-5px 0}to{translate:5px 4px}}
 @media(max-width:600px){.archive-intro.sakura-scene{min-height:485px;display:flex;align-items:flex-end}.sakura-scene .archive-art{inset:0 0 120px;height:auto;width:100%;margin:0}.sakura-scene .archive-person{height:112%;width:62%}.sakura-scene .archive-copy{max-width:100%;width:100%;padding:20px;background:linear-gradient(0deg,#231727 5%,#231727e0 60%,transparent)}.sakura-scene .archive-copy h3{font-size:50px}.sakura-scene .sakura-moon{right:15%;top:9%}}
 @media(prefers-reduced-motion:reduce){.sakura-scene .archive-person,.sakura-scene .sakura-tree,.sakura-petals i{animation:none!important}.sakura-petals{display:none}}
+
+/* Sakura banner: horizontal composition; isolated to Sakura archive hero. */
+@media (min-width: 601px) {
+  .archive-intro.sakura-scene { min-height: clamp(310px, 32vw, 430px); }
+  .sakura-scene .archive-copy { max-width: 43%; width: 43%; padding: clamp(22px, 3vw, 42px); }
+  .sakura-scene .archive-art { inset: 0 0 0 43%; width: 57%; height: 100%; }
+  .sakura-scene .archive-person { height: 108%; }
+}
+@media (max-width: 600px) {
+  .archive-intro.sakura-scene { min-height: 0; height: clamp(230px, 66vw, 340px); align-items: center; }
+  .sakura-scene .archive-art { inset: 0 0 0 39%; width: 61%; height: 100%; margin: 0; align-items: flex-end; }
+  .sakura-scene .archive-person { height: 104%; width: 65%; }
+  .sakura-scene .archive-copy { position: relative; z-index: 4; max-width: 49%; width: 49%; padding: 14px 6px 14px 16px; background: linear-gradient(90deg,#241727d9 0%,#24172778 75%,transparent); }
+  .sakura-scene .archive-copy h3 { font-size: clamp(27px, 8vw, 42px); line-height: 1.05; }
+  .sakura-scene .archive-copy p { font-size: 12px; }
+  .sakura-scene .archive-copy .btn { max-width: 100%; white-space: normal; }
+}
